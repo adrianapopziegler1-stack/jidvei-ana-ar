@@ -230,4 +230,573 @@
       padding: 8px 6px;
       border-radius: 10px;
       font-size: 11px;
-      font-weight:
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-tab.active {
+      background: var(--gold-soft);
+      border-color: rgba(212, 184, 114, 0.5);
+      color: var(--gold-bright);
+    }
+
+    .chapter-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .chapter-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .notes-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .note-pill strong {
+      color: var(--text);
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .video-header h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .video-badge {
+      font-size: 11px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .vimeo-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+
+    .vimeo-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand-eyebrow">Jidvei • Owner's Choice</div>
+        <div class="brand-title">ANA — Fetească Regală</div>
+      </div>
+      <button type="button" class="story-btn-header" id="scrollVideoBtn">
+        <span>▶</span> Povestea Video
+      </button>
+    </header>
+
+    <div class="stage-card">
+      <div class="stage-top-bar">
+        <div class="pill-glass">
+          <span class="dot-gold"></span>
+          <span>Scenă AR Vie • Butelie & Pahar</span>
+        </div>
+        <div class="pill-glass">8–10°C</div>
+      </div>
+
+      <model-viewer
+        id="wineViewer"
+        poster="jidvei-owners-choice-ana-feteasca-regala.webp"
+        alt="Jidvei Owner's Choice Ana Fetească Regală Scenă AR"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        ar-scale="fixed"
+        autoplay
+        camera-controls
+        shadow-intensity="1.35"
+        shadow-softness="0.85"
+        exposure="1.15"
+        environment-image="neutral"
+        camera-orbit="12deg 76deg 0.56m"
+      >
+        <button slot="hotspot-0" class="hotspot active" data-position="-0.032 0.125 0.042" data-normal="0 0 1" data-chapter="0">1</button>
+        <button slot="hotspot-1" class="hotspot" data-position="0.02 0.22 0.035" data-normal="0 1 0" data-chapter="1">2</button>
+        <button slot="hotspot-2" class="hotspot" data-position="0.068 0.145 0.025" data-normal="1 0 0" data-chapter="2">3</button>
+        <button slot="hotspot-3" class="hotspot" data-position="0 0.015 0.115" data-normal="0 0 1" data-chapter="3">4</button>
+
+        <button slot="ar-button" class="ar-cta-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          Deschide Scena Vie pe Masă (AR)
+        </button>
+      </model-viewer>
+    </div>
+    <p class="hint-line">Aromele plutesc în jurul sticlei • Apasă AR pentru a pune întreg ritualul pe masă</p>
+
+    <div class="story-card">
+      <div class="chapter-tabs">
+        <button type="button" class="chapter-tab active" data-idx="0">1. Moștenirea</button>
+        <button type="button" class="chapter-tab" data-idx="1">2. Arome Vii</button>
+        <button type="button" class="chapter-tab" data-idx="2">3. Paharul</button>
+        <button type="button" class="chapter-tab" data-idx="3">4. Asocieri</button>
+      </div>
+
+      <h2 class="chapter-title" id="chapterTitle"></h2>
+      <p class="chapter-text" id="chapterText"></p>
+      <div class="notes-pills" id="chapterPills"></div>
+    </div>
+
+    <div class="video-card" id="videoSection">
+      <div class="video-header">
+        <h3>Povestea Colecției Jidvei</h3>
+        <span class="video-badge">Film de prezentare</span>
+      </div>
+      <div class="vimeo-wrap">
+        <iframe
+          title="Jidvei Owner's Choice"
+          src="https://player.vimeo.com/video/759526452?h=f516d4967b"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+
+    const CHAPTERS = [
+      {
+        title: 'Owner’s Choice — Moștenirea de Familie',
+        text: 'Colecția Owner’s Choice este expresia excelenței și a respectului față de tradiția viticolă de secole a Transilvaniei. Vinurile poartă numele celor două fiice ale proprietarului Jidvei — Ana și Maria — simbolizând o moștenire transmisă din generație în generație.',
+        orbit: '10deg 76deg 0.56m',
+        pills: [
+          { k: 'Colecție', v: 'Owner’s Choice' },
+          { k: 'Soi', v: 'Fetească Regală' },
+          { k: 'Podgorie', v: 'Jidvei • Târnave' }
+        ]
+      },
+      {
+        title: 'Coroana Aromelor din Târnave',
+        text: 'În jurul buteliei prind viață notele definitorii ale vinului: petale albe de salcâm, accente aurii de măr galben copt, piersică albă și prospețime florală suspendată în aer.',
+        orbit: '35deg 68deg 0.52m',
+        pills: [
+          { k: 'Floral', v: 'Flori albe & salcâm' },
+          { k: 'Fructat', v: 'Măr galben & piersică' },
+          { k: 'Mineral', v: 'Terroir de Târnave' }
+        ]
+      },
+      {
+        title: 'Ritualul Turnării & Servire',
+        text: 'Vinul auriu cu reflexii verzui se așază în paharul de cristal la temperatura ideală de 8°C – 10°C, eliberând treptat buchetul său proaspăt și catifelat.',
+        orbit: '-28deg 72deg 0.50m',
+        pills: [
+          { k: 'Temperatură', v: '8°C – 10°C' },
+          { k: 'Pahar', v: 'Cristal cupă medie' },
+          { k: 'Culoare', v: 'Galben-pai luminos' }
+        ]
+      },
+      {
+        title: 'Asocieri Culinare de Colecție',
+        text: 'Așezat pe masa de degustare, Ana Fetească Regală acompaniază impecabil preparatele din pește alb, fructe de mare, carne albă în sosuri fine sau brânzeturi proaspete.',
+        orbit: '0deg 82deg 0.56m',
+        pills: [
+          { k: 'Pește', v: 'Șalău, doradă, păstrăv' },
+          { k: 'Brânzeturi', v: 'Brie, Camembert, capră' },
+          { k: 'Gastronomie', v: 'Fructe de mare & risotto' }
+        ]
+      }
+    ];
+
+    const viewer = document.getElementById('wineViewer');
+
+    function selectChapter(idx) {
+      const ch = CHAPTERS[idx];
+      document.querySelectorAll('.chapter-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.querySelectorAll('.hotspot').forEach((h, i) => h.classList.toggle('active', i === idx));
+
+      document.getElementById('chapterTitle').textContent = ch.title;
+      document.getElementById('chapterText').textContent = ch.text;
+      document.getElementById('chapterPills').innerHTML = ch.pills
+        .map(p => `<div class="note-pill">${p.k}: <strong>${p.v}</strong></div>`)
+        .join('');
+
+      viewer.cameraOrbit = ch.orbit;
+    }
+
+    document.querySelectorAll('.chapter-tab').forEach(btn => {
+      btn.addEventListener('click', () => selectChapter(Number(btn.dataset.idx)));
+    });
+
+    document.querySelectorAll('.hotspot').forEach(hs => {
+      hs.addEventListener('click', () => selectChapter(Number(hs.dataset.chapter)));
+    });
+
+    document.getElementById('scrollVideoBtn').addEventListener('click', () => {
+      document.getElementById('videoSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    selectChapter(0);
+
+    function loadRealLabelTexture(imgUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1024;
+          canvas.height = 1024;
+          const ctx = canvas.getContext('2d');
+
+          const sx = img.width * 0.325;
+          const sy = img.height * 0.495;
+          const sw = img.width * 0.35;
+          const sh = img.height * 0.395;
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 1024, 1024);
+
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 8;
+          resolve(tex);
+        };
+        img.onerror = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1024;
+          canvas.height = 1024;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ecebe7';
+          ctx.fillRect(0, 0, 1024, 1024);
+          ctx.fillStyle = '#b99549';
+          ctx.font = '700 64px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('JIDVEI', 512, 160);
+          ctx.fillStyle = '#1b1d1c';
+          ctx.font = 'italic 700 136px Georgia, serif';
+          ctx.fillText('Ana', 512, 540);
+          ctx.fillStyle = '#9c7832';
+          ctx.font = '600 44px Georgia, serif';
+          ctx.fillText("Owner's Choice", 512, 820);
+          ctx.fillStyle = '#2b2d2c';
+          ctx.font = '600 34px Georgia, serif';
+          ctx.fillText('FETEASCĂ REGALĂ', 512, 900);
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          resolve(tex);
+        };
+        img.src = imgUrl;
+      });
+    }
+
+    function createPedestalTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#121513';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      ctx.strokeStyle = '#d4b872';
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.arc(512, 512, 470, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(512, 512, 442, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#d4b872';
+      ctx.font = '700 28px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PODGORIA JIDVEI • EST. 1949', 512, 905);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    async function buildInventiveWineScene() {
+      const root = new THREE.Group();
+      root.name = 'JidveiAnaScene';
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color('#e6c87a'),
+        roughness: 0.28,
+        metalness: 0.85
+      });
+
+      // 1. Piedestal de degustare din marmura neagra si rama aurie
+      const baseGeo = new THREE.CylinderGeometry(0.118, 0.124, 0.012, 48);
+      const baseMat = new THREE.MeshStandardMaterial({
+        map: createPedestalTexture(),
+        roughness: 0.35,
+        metalness: 0.45
+      });
+      const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+      baseMesh.position.y = 0.006;
+      root.add(baseMesh);
+
+      const rimGeo = new THREE.CylinderGeometry(0.121, 0.121, 0.004, 48, 1, true);
+      const rimMesh = new THREE.Mesh(rimGeo, goldMat);
+      rimMesh.position.y = 0.011;
+      root.add(rimMesh);
+
+      // 2. Butelia Ana Feteasca Regala (stanga)
+      const bottleGroup = new THREE.Group();
+      bottleGroup.position.set(-0.032, 0.012, -0.006);
+      bottleGroup.rotation.y = 0.18;
+
+      const pts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.038, 0.0),
+        new THREE.Vector2(0.039, 0.01),
+        new THREE.Vector2(0.039, 0.175),
+        new THREE.Vector2(0.037, 0.195),
+        new THREE.Vector2(0.025, 0.215),
+        new THREE.Vector2(0.015, 0.228),
+        new THREE.Vector2(0.0145, 0.295),
+        new THREE.Vector2(0.0162, 0.298),
+        new THREE.Vector2(0.0162, 0.305),
+        new THREE.Vector2(0.012, 0.305)
+      ];
+      const bottleGeo = new THREE.LatheGeometry(pts, 48);
+      const glassMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color('#131912'),
+        roughness: 0.15,
+        metalness: 0.12
+      });
+      bottleGroup.add(new THREE.Mesh(bottleGeo, glassMat));
+
+      const capPts = [
+        new THREE.Vector2(0.0152, 0.232),
+        new THREE.Vector2(0.0148, 0.295),
+        new THREE.Vector2(0.0165, 0.298),
+        new THREE.Vector2(0.0165, 0.306),
+        new THREE.Vector2(0.0, 0.306)
+      ];
+      const capGeo = new THREE.LatheGeometry(capPts, 40);
+      const capMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color('#1e201f'),
+        roughness: 0.55,
+        metalness: 0.15
+      });
+      bottleGroup.add(new THREE.Mesh(capGeo, capMat));
+
+      const bandGeo = new THREE.CylinderGeometry(0.0154, 0.0155, 0.011, 40, 1, true);
+      const bandMesh = new THREE.Mesh(bandGeo, goldMat);
+      bandMesh.position.y = 0.238;
+      bottleGroup.add(bandMesh);
+
+      const labelTex = await loadRealLabelTexture('jidvei-owners-choice-ana-feteasca-regala.webp');
+      const labelGeo = new THREE.CylinderGeometry(0.0393, 0.0393, 0.132, 48, 1, true, -(Math.PI * 0.78) / 2, Math.PI * 0.78);
+      const labelMat = new THREE.MeshStandardMaterial({
+        map: labelTex,
+        roughness: 0.72,
+        metalness: 0.03
+      });
+      const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+      labelMesh.position.y = 0.095;
+      bottleGroup.add(labelMesh);
+      root.add(bottleGroup);
+
+      // 3. Pahar de cristal cu vin alb-auriu Feteasca Regala (dreapta)
+      const glassGroup = new THREE.Group();
+      glassGroup.position.set(0.056, 0.012, 0.022);
+
+      const gobletPts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.033, 0.0),
+        new THREE.Vector2(0.033, 0.003),
+        new THREE.Vector2(0.0032, 0.009),
+        new THREE.Vector2(0.0028, 0.092),
+        new THREE.Vector2(0.016, 0.104),
+        new THREE.Vector2(0.032, 0.128),
+        new THREE.Vector2(0.033, 0.155),
+        new THREE.Vector2(0.028, 0.192),
+        new THREE.Vector2(0.027, 0.192),
+        new THREE.Vector2(0.0315, 0.155),
+        new THREE.Vector2(0.0305, 0.129),
+        new THREE.Vector2(0.015, 0.106),
+        new THREE.Vector2(0.0, 0.102)
+      ];
+      const gobletGeo = new THREE.LatheGeometry(gobletPts, 40);
+      const crystalMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color('#ffffff'),
+        transparent: true,
+        opacity: 0.34,
+        roughness: 0.08,
+        metalness: 0.1
+      });
+      glassGroup.add(new THREE.Mesh(gobletGeo, crystalMat));
+
+      const winePts = [
+        new THREE.Vector2(0.0, 0.103),
+        new THREE.Vector2(0.015, 0.107),
+        new THREE.Vector2(0.030, 0.129),
+        new THREE.Vector2(0.0308, 0.146),
+        new THREE.Vector2(0.0, 0.146)
+      ];
+      const wineGeo = new THREE.LatheGeometry(winePts, 36);
+      const wineMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color('#f3dc8c'),
+        emissive: new THREE.Color('#6b5314'),
+        emissiveIntensity: 0.25,
+        transparent: true,
+        opacity: 0.9,
+        roughness: 0.15
+      });
+      glassGroup.add(new THREE.Mesh(wineGeo, wineMat));
+      root.add(glassGroup);
+
+      // 4. Coroana Aromelor 3D (orbite animate in jurul buteliei)
+      const aromaOrbitGroup = new THREE.Group();
+      aromaOrbitGroup.name = 'AromaOrbit';
+      aromaOrbitGroup.position.set(-0.032, 0.165, -0.006);
+
+      // Inel subtire auriu inclinat (cilindru deschis ultra-fin compatibil 100% GLTF)
+      const haloGeo = new THREE.CylinderGeometry(0.072, 0.072, 0.0018, 56, 1, true);
+      const haloMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color('#f2d685'),
+        emissive: new THREE.Color('#b0892c'),
+        emissiveIntensity: 0.45,
+        side: THREE.DoubleSide
+      });
+      const halo = new THREE.Mesh(haloGeo, haloMat);
+      halo.rotation.set(0.28, 0, -0.22);
+      aromaOrbitGroup.add(halo);
+
+      // Petale albe (flori de salcam) + perle aurii (mar galben / nectar) + frunze verzi (vita de vie)
+      const petalGeo = new THREE.SphereGeometry(0.007, 14, 10);
+      petalGeo.scale(1.4, 0.35, 0.8);
+      const petalMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color('#fffdf7'),
+        emissive: new THREE.Color('#dfd7c2'),
+        emissiveIntensity: 0.35,
+        roughness: 0.3
+      });
+
+      const pearlGeo = new THREE.SphereGeometry(0.0055, 14, 14);
+      const pearlMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color('#f2d16b'),
+        emissive: new THREE.Color('#b58924'),
+        emissiveIntensity: 0.45,
+        metalness: 0.6,
+        roughness: 0.2
+      });
+
+      const leafGeo = new THREE.SphereGeometry(0.0075, 12, 10);
+      leafGeo.scale(1.5, 0.25, 0.9);
+      const leafMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color('#6ca864'),
+        emissive: new THREE.Color('#274a23'),
+        emissiveIntensity: 0.3,
+        roughness: 0.4
+      });
+
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2;
+        const radius = 0.066 + (i % 3) * 0.009;
+        const yOff = Math.sin(angle * 2) * 0.042 + ((i % 4) - 1.5) * 0.014;
+
+        let mesh;
+        if (i % 3 === 0) mesh = new THREE.Mesh(petalGeo, petalMat);
+        else if (i % 3 === 1) mesh = new THREE.Mesh(pearlGeo, pearlMat);
+        else mesh = new THREE.Mesh(leafGeo, leafMat);
+
+        mesh.position.set(Math.cos(angle) * radius, yOff, Math.sin(angle) * radius);
+        mesh.rotation.set(angle, angle * 1.5, 0.4);
+        aromaOrbitGroup.add(mesh);
+      }
+
+      root.add(aromaOrbitGroup);
+
+      // 5. Animatie GLTF rotatie lina a coroanei de arome
+      const times = [0, 3, 6, 9, 12];
+      const q0 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0);
+      const q1 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI * 0.5);
+      const q2 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+      const q3 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI * 1.5);
+      const q4 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI * 2);
+
+      const rotTrack = new THREE.QuaternionKeyframeTrack(
+        'AromaOrbit.quaternion',
+        times,
+        [...q0.toArray(), ...q1.toArray(), ...q2.toArray(), ...q3.toArray(), ...q4.toArray()]
+      );
+
+      const clip = new THREE.AnimationClip('AromaRitual', 12, [rotTrack]);
+      return { root, animations: [clip] };
+    }
+
+    const scene = new THREE.Scene();
+    const { root, animations } = await buildInventiveWineScene();
+    scene.add(root);
+
+    const exporter = new GLTFExporter();
+    exporter.parse(
+      scene,
+      (gltfBuffer) => {
+        const blob = new Blob([gltfBuffer], { type: 'model/gltf-binary' });
+        viewer.src = URL.createObjectURL(blob);
+      },
+      (err) => {
+        console.error('Fallback fara animatie:', err);
+        exporter.parse(scene, (buf) => {
+          viewer.src = URL.createObjectURL(new Blob([buf], { type: 'model/gltf-binary' }));
+        }, undefined, { binary: true });
+      },
+      { binary: true, animations }
+    );
+  </script>
+</body>
+</html>
