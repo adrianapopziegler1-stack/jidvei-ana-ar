@@ -535,7 +535,7 @@
 
       <model-viewer
         id="wineViewer"
-        alt="Sticla Jidvei Owner's Choice Ana Fetească Regală pe un soclu de travertin, cu paharul de vin și cartea colecției în ramă de nuc"
+        alt="Sticla Jidvei Owner's Choice Ana Fetească Regală pe un soclu de travertin, cu o carte pop-up din care se ridică peisajul etichetei și cartea colecției în ramă de nuc"
         poster="jidvei-owners-choice-ana-feteasca-regala.webp"
         ar
         ar-modes="webxr scene-viewer quick-look"
@@ -558,13 +558,13 @@
         shadow-softness="0.9"
       >
         <button class="hotspot" slot="hotspot-ch1" data-chapter="0"
-          data-position="0.07m 0.255m -0.07m" data-normal="0m 0m 1m"
+          data-position="-0.082m 0.115m 0.012m" data-normal="-0.8m 0m 0.6m"
           data-visibility-attribute="visible" aria-label="Capitolul I: Ana și Maria">I</button>
         <button class="hotspot" slot="hotspot-ch2" data-chapter="1"
-          data-position="-0.082m 0.115m 0.012m" data-normal="-0.8m 0m 0.6m"
+          data-position="0.054m 0.11m 0.035m" data-normal="-0.3m 0m 0.95m"
           data-visibility-attribute="visible" aria-label="Capitolul II: Terroir și buchet">II</button>
         <button class="hotspot" slot="hotspot-ch3" data-chapter="2"
-          data-position="0.094m 0.18m 0.045m" data-normal="0.8m 0m 0.6m"
+          data-position="0.07m 0.255m -0.07m" data-normal="0m 0m 1m"
           data-visibility-attribute="visible" aria-label="Capitolul III: Ritualul de servire">III</button>
         <button class="hotspot" slot="hotspot-ch4" data-chapter="3"
           data-position="0m 0.16m -0.087m" data-normal="0m 0m -1m"
@@ -593,7 +593,7 @@
       <button type="button" class="action-btn caps" id="cinemaBtn" disabled>
         <span id="cinemaLabel">Povestea ghidată</span>
       </button>
-      <button type="button" class="action-btn caps" id="pourBtn" disabled>Toarnă un pahar</button>
+      <button type="button" class="action-btn caps" id="pourBtn" disabled>Deschide cartea</button>
     </div>
     <a class="scan-link" href="scanare.html">
       <span class="caps">Ai sticla în față?</span>
@@ -602,7 +602,7 @@
     <div class="toggles">
       <label class="voice-toggle"><input type="checkbox" id="musicToggle" checked /> Muzică de fundal</label>
     </div>
-    <p class="hint-line">Rotește scena cu degetul · Atinge cifrele romane · În AR, cartea arată capitolul ales</p>
+    <p class="hint-line">Rotește scena cu degetul · Atinge cifrele romane · Deschide cartea pentru peisajul de pe etichetă</p>
 
     <section class="story-card" id="storyCard">
       <div class="chapter-tabs" role="tablist">
@@ -650,7 +650,7 @@
         cardText: 'Două surori, o singură moștenire. Colecția poartă numele fiicelor proprietarului Jidvei.',
         text: 'Colecția Owner’s Choice poartă numele celor două fiice ale proprietarului Jidvei: Ana și Maria. Ana este vinul alb al familiei, o Fetească Regală care duce mai departe, din generație în generație, respectul pentru tradiția viticolă de secole a Transilvaniei.',
         notes: [['Colecția', 'Owner’s Choice'], ['Soi', 'Fetească Regală'], ['Spirit', 'moștenire de familie']],
-        orbit: '10deg 76deg 0.84m', target: '0.01m 0.18m -0.02m',
+        orbit: '-22deg 82deg 0.5m', target: '-0.045m 0.11m 0m',
         lines: ['Două surori. O singură moștenire.', 'Pe sticla aceasta stă numele Anei.']
       },
       {
@@ -659,7 +659,7 @@
         cardText: 'Între Târnava Mare și Târnava Mică, nopțile reci păstrează aciditatea vie a vinului.',
         text: 'Strugurii cresc pe dealurile dintre Târnava Mare și Târnava Mică, în podgoria Jidvei. Nopțile reci și toamnele lungi păstrează aciditatea vie a Feteascăi Regale: un alb proaspăt, cu flori albe, măr verde și citrice în nas.',
         notes: [['Origine', 'DOC-CMD Târnave'], ['Nas', 'flori albe'], ['Fruct', 'măr verde, citrice']],
-        orbit: '-24deg 84deg 0.46m', target: '-0.045m 0.1m 0m',
+        orbit: '24deg 58deg 0.42m', target: '0.05m 0.05m 0.04m',
         lines: ['Dealurile dintre cele două Târnave.', 'Nopți reci, toamne lungi, un vin viu.']
       },
       {
@@ -668,7 +668,7 @@
         cardText: 'Răcește la 8–10 °C. Rotește ușor paharul. Caută întâi florile, apoi fructul.',
         text: 'Servește Ana la 8–10 °C, într-un pahar cu cupa în formă de lalea. Lasă vinul un minut în pahar, rotește-l ușor și caută întâi florile, apoi fructul. Se potrivește cu pește la grătar, preparate din pui și brânzeturi proaspete.',
         notes: [['Temperatură', '8–10 °C'], ['Cu', 'pește la grătar'], ['Cu', 'brânzeturi proaspete']],
-        orbit: '34deg 80deg 0.62m', target: '0.045m 0.15m 0.02m',
+        orbit: '8deg 78deg 0.8m', target: '0.01m 0.17m -0.04m',
         lines: ['Opt până la zece grade.', 'Rotește paharul. Întâi florile, apoi fructul.']
       },
       {
@@ -974,7 +974,7 @@
     function drawPlinthTop() {
       const W = 512, H = 512, R = 256;
       const c = makeCanvas(W, H), g = c.getContext('2d');
-      const toPx = (x, z) => [(x / 0.128) * R + R, (z / 0.128) * R + R];
+      const toPx = (x, z) => [(x / 0.165) * R + R, (z / 0.165) * R + R];
       const base = g.createRadialGradient(R, R * 0.8, 20, R, R, R);
       base.addColorStop(0, '#efe8dc'); base.addColorStop(1, '#e2d8c6');
       g.fillStyle = base; g.fillRect(0, 0, W, H);
@@ -999,15 +999,8 @@
         g.fillStyle = sg; g.fillRect(0, 0, W, H);
       };
       shadow(-0.045, 0.008, 70, 112, 0.42);
-      shadow(0.055, 0.044, 58, 84, 0.22);
+      shadow(0.048, 0.045, 50, 110, 0.26);
       shadow(0, -0.07, 20, 210, 0.12);
-      // reflexul pai-auriu al vinului pe piatră
-      const [gx, gy] = toPx(0.062, 0.092);
-      g.save(); g.translate(gx, gy); g.scale(1, 0.55);
-      const cg = g.createRadialGradient(0, 0, 2, 0, 0, 40);
-      cg.addColorStop(0, 'rgba(230,190,90,0.32)'); cg.addColorStop(1, 'rgba(230,190,90,0)');
-      g.fillStyle = cg; g.beginPath(); g.arc(0, 0, 40, 0, Math.PI * 2); g.fill();
-      g.restore();
       // filet de alamă incrustat + gravură doar în față
       g.strokeStyle = 'rgba(155,124,70,0.85)'; g.lineWidth = 1.2;
       g.beginPath(); g.arc(R, R, R - 16, 0, Math.PI * 2); g.stroke();
@@ -1054,7 +1047,154 @@
       return c;
     }
 
-    // 2g. Lumină de galerie (doar preview; nu intră în .glb)
+    // 2g. Cartea pop-up: straturi de hârtie decupată, desenate în stil gravură (PNG cu transparență)
+    const INK = '#2b2a26';
+    function cutPaper(g, path) {
+      // umple silueta cu hârtie ivoire + contur de cerneală (marginea tăiată)
+      g.save();
+      g.fillStyle = '#f4efe3';
+      g.fill(path);
+      g.clip(path);
+      grain(g, g.canvas.width, g.canvas.height, 0.025, 61);
+      g.restore();
+      g.strokeStyle = INK; g.lineWidth = 2.4; g.stroke(path);
+    }
+    function hatch(g, clipPath, angle, gap, alpha) {
+      g.save(); g.clip(clipPath);
+      g.strokeStyle = `rgba(43,42,38,${alpha})`; g.lineWidth = 1;
+      const W = g.canvas.width, H = g.canvas.height;
+      g.translate(W / 2, H / 2); g.rotate(angle);
+      for (let x = -W; x < W; x += gap) { g.beginPath(); g.moveTo(x, -H); g.lineTo(x, H); g.stroke(); }
+      g.restore();
+    }
+
+    function drawPopHills() {          // stratul 1: dealurile din spate
+      const W = 512, H = 200;
+      const c = makeCanvas(W, H), g = c.getContext('2d');
+      const p = new Path2D();
+      p.moveTo(8, H - 4); p.lineTo(8, 120);
+      p.bezierCurveTo(70, 70, 120, 60, 180, 92);
+      p.bezierCurveTo(230, 118, 270, 40, 340, 46);
+      p.bezierCurveTo(400, 52, 440, 96, 504, 84);
+      p.lineTo(504, H - 4); p.closePath();
+      cutPaper(g, p);
+      // rânduri de vie care urmează dealul
+      g.save(); g.clip(p);
+      g.strokeStyle = 'rgba(43,42,38,0.55)'; g.lineWidth = 1.1;
+      for (let i = 0; i < 9; i++) {
+        g.beginPath();
+        const y0 = 120 + i * 9;
+        g.moveTo(10, y0 + 8);
+        g.bezierCurveTo(140, y0 - 30 + i * 3, 300, y0 - 52 + i * 5, 504, y0 - 18 + i * 4);
+        g.stroke();
+      }
+      g.restore();
+      hatch(g, p, 0.9, 7, 0.12);
+      return c;
+    }
+
+    function drawPopCastle() {         // stratul 2: conacul cu arcade (după gravura de pe etichetă)
+      const W = 512, H = 400;
+      const c = makeCanvas(W, H), g = c.getContext('2d');
+      const sil = new Path2D();
+      sil.rect(40, 368, 432, 28);                         // talpa de hârtie
+      sil.moveTo(66, 176); sil.lineTo(134, 104); sil.lineTo(326, 104); sil.lineTo(384, 176); sil.lineTo(384, 372); sil.lineTo(66, 372); sil.closePath();
+      sil.moveTo(370, 214); sil.lineTo(392, 166); sil.lineTo(452, 166); sil.lineTo(470, 214); sil.lineTo(470, 372); sil.lineTo(370, 372); sil.closePath();
+      sil.moveTo(404, 168); sil.lineTo(404, 112); sil.lineTo(424, 74); sil.lineTo(444, 112); sil.lineTo(444, 168); sil.closePath();
+      sil.rect(150, 84, 14, 24); sil.rect(296, 84, 14, 24); // hornuri
+      cutPaper(g, sil);
+      g.strokeStyle = INK; g.lineWidth = 1.6;
+      // streașina și brâul
+      g.beginPath(); g.moveTo(66, 178); g.lineTo(384, 178); g.moveTo(74, 272); g.lineTo(378, 272); g.stroke();
+      // acoperiș hașurat
+      const roof = new Path2D(); roof.moveTo(66, 176); roof.lineTo(134, 104); roof.lineTo(326, 104); roof.lineTo(384, 176); roof.closePath();
+      hatch(g, roof, 0.25, 5, 0.55);
+      const wroof = new Path2D(); wroof.moveTo(370, 214); wroof.lineTo(392, 166); wroof.lineTo(452, 166); wroof.lineTo(470, 214); wroof.closePath();
+      hatch(g, wroof, 0.25, 5, 0.55);
+      const troof = new Path2D(); troof.moveTo(404, 112); troof.lineTo(424, 74); troof.lineTo(444, 112); troof.closePath();
+      hatch(g, troof, -0.3, 4, 0.6);
+      // arcade: două niveluri
+      const arch = (x, y, w, h) => {
+        g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + w / 2); g.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w, y + h);
+        g.save(); g.fillStyle = 'rgba(43,42,38,0.78)'; g.fill(); g.restore(); g.stroke();
+      };
+      for (let i = 0; i < 6; i++) { arch(92 + i * 47, 196, 30, 60); arch(92 + i * 47, 292, 30, 72); }
+      // aripa și turnul: ferestre + umbră
+      for (let i = 0; i < 2; i++) { g.strokeRect(386 + i * 42, 236, 20, 30); g.strokeRect(386 + i * 42, 302, 20, 34); }
+      g.strokeRect(416, 126, 16, 26);
+      const wing = new Path2D(); wing.rect(370, 214, 100, 158);
+      hatch(g, wing, Math.PI / 2, 6, 0.22);
+      // copacii aurii din dreapta (ca foița de aur de pe etichetă)
+      g.fillStyle = '#b8975c';
+      for (const [x, y, r] of [[22, 344, 18], [490, 340, 16], [40, 360, 12]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+      return c;
+    }
+
+    function drawPopVines() {          // stratul 3: rândurile de vie din față
+      const W = 512, H = 160;
+      const c = makeCanvas(W, H), g = c.getContext('2d');
+      const p = new Path2D();
+      p.moveTo(6, H - 4); p.lineTo(6, 70);
+      p.bezierCurveTo(120, 40, 220, 60, 300, 52);
+      p.bezierCurveTo(380, 44, 450, 30, 506, 46);
+      p.lineTo(506, H - 4); p.closePath();
+      cutPaper(g, p);
+      g.save(); g.clip(p);
+      // butuci de vie: stâlpi + coroane
+      g.strokeStyle = INK; g.lineWidth = 1.2;
+      for (let row = 0; row < 3; row++) {
+        const y = 78 + row * 26;
+        for (let x = 18 + row * 9; x < 500; x += 26) {
+          g.beginPath(); g.moveTo(x, y + 18); g.lineTo(x, y); g.stroke();
+          g.beginPath(); g.arc(x - 5, y, 6, 0, Math.PI * 2); g.arc(x + 5, y - 2, 6, 0, Math.PI * 2); g.stroke();
+        }
+      }
+      g.restore();
+      // ciorchini aurii
+      g.fillStyle = '#b8975c';
+      for (const x of [96, 258, 412]) { g.beginPath(); g.arc(x, 112, 6, 0, Math.PI * 2); g.fill(); }
+      return c;
+    }
+
+    function drawPopTitle() {          // stratul 4: cartușul din față
+      const W = 512, H = 110;
+      const c = makeCanvas(W, H), g = c.getContext('2d');
+      const p = new Path2D();
+      p.moveTo(40, H - 4); p.lineTo(40, 40);
+      p.quadraticCurveTo(256, -6, 472, 40);
+      p.lineTo(472, H - 4); p.closePath();
+      cutPaper(g, p);
+      g.strokeStyle = '#9b7c46'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(70, 48); g.quadraticCurveTo(256, 10, 442, 48); g.stroke();
+      g.fillStyle = INK; g.textAlign = 'center';
+      g.font = `600 22px ${SANS}`;
+      spaced(g, 'DEALURILE TÂRNAVELOR', 256, 82, 4);
+      return c;
+    }
+
+    function drawBookPage(side) {
+      const W = 256, H = 340;
+      const c = makeCanvas(W, H), g = c.getContext('2d');
+      paper(g, W, H, 90 + side);
+      // umbra de la cotor
+      const sg = g.createLinearGradient(side === 0 ? W : 0, 0, side === 0 ? W - 60 : 60, 0);
+      sg.addColorStop(0, 'rgba(90,70,40,0.28)'); sg.addColorStop(1, 'rgba(90,70,40,0)');
+      g.fillStyle = sg; g.fillRect(0, 0, W, H);
+      g.strokeStyle = C.brass; g.lineWidth = 1.4;
+      g.strokeRect(side === 0 ? 16 : 6, 16, W - 22, H - 32);
+      g.fillStyle = C.brass; g.textAlign = 'center';
+      g.font = `italic 500 26px ${SERIF}`;
+      g.fillText(side === 0 ? 'Ana' : 'MCMXLIX', W / 2, H - 34);
+      return c;
+    }
+
+    function pngTex(canvas, name) {
+      const t = texFromCanvas(canvas, name);
+      t.userData.mimeType = 'image/png'; // păstrăm transparența decupajului
+      return t;
+    }
+
+    // 2h. Lumină de galerie (doar preview; nu intră în .glb)
     function drawEnvironment() {
       const W = 1024, H = 512;
       const c = makeCanvas(W, H), g = c.getContext('2d');
@@ -1097,7 +1237,7 @@
       const brass = std('AlamaPeriata', { color: 0xb8975c, metalness: 1, roughness: 0.38 });
 
       // --- Soclu de travertin cu bandă de alamă
-      const P_H = 0.022, P_R = 0.128;
+      const P_H = 0.022, P_R = 0.165;
       const side = mesh('SocluLaterala', new THREE.CylinderGeometry(P_R, P_R, P_H, 96, 1, true),
         std('TravertinLateral', { map: tex.plinthSide, roughness: 0.75, metalness: 0 }));
       side.position.y = P_H / 2; root.add(side);
@@ -1132,35 +1272,44 @@
         std('AurEticheta', { color: 0xc9a457, metalness: 1, roughness: 0.3 }));
       capBand.position.y = 0.2455; bottle.add(capBand);
 
-      // --- Paharul de cristal
-      const glass = new THREE.Group(); glass.name = 'Pahar_Grup';
-      glass.position.set(0.055, P_H, 0.04); root.add(glass);
-      const gProf = [
-        [0, 0], [0.032, 0], [0.033, 0.002], [0.006, 0.006], [0.0035, 0.012], [0.0035, 0.075],
-        [0.012, 0.08], [0.026, 0.092], [0.034, 0.11], [0.036, 0.13], [0.034, 0.155], [0.0302, 0.175]
-      ].map(([r, y]) => new THREE.Vector2(r, y));
-      glass.add(mesh('Cristal', new THREE.LatheGeometry(gProf, 48),
-        std('Cristal', { color: 0xffffff, transparent: true, opacity: 0.28, roughness: 0.03, metalness: 0.15, side: THREE.DoubleSide })));
-      const liquidPivot = new THREE.Group(); liquidPivot.name = 'Lichid';
-      liquidPivot.position.y = 0.0768; glass.add(liquidPivot);
-      const lProf = [[0, 0.0768], [0.011, 0.0806], [0.0248, 0.0925], [0.0322, 0.11], [0.0336, 0.118], [0, 0.118]]
-        .map(([r, y]) => new THREE.Vector2(r, y - 0.0768));
-      liquidPivot.add(mesh('VinAlbAuriu', new THREE.LatheGeometry(lProf, 40),
-        std('VinAlbAuriu', { color: 0xe4cf6c, emissive: 0x2a2106, emissiveIntensity: 1, transparent: true, opacity: 0.62, roughness: 0.03 })));
-      // arome: o spirală fină, discretă (ascunsă până la degustare)
-      const aroma = new THREE.Group(); aroma.name = 'Aroma';
-      aroma.position.y = 0.17; aroma.scale.setScalar(0.001); glass.add(aroma);
-      const aParts = [];
-      for (let i = 0; i < 22; i++) {
-        const t = i / 21;
-        const a = t * Math.PI * 3.6;
-        const r = 0.007 + t * 0.014;
-        const s = new THREE.IcosahedronGeometry(0.0013 * (1 - t * 0.5), 1);
-        s.translate(Math.cos(a) * r, t * 0.065, Math.sin(a) * r);
-        aParts.push(s);
-      }
-      aroma.add(mesh('AromeFine', mergeGeometries(aParts),
-        std('AromeFine', { color: 0xe8d5a0, emissive: 0x6b5525, emissiveIntensity: 1, transparent: true, opacity: 0.7, metalness: 0.4, roughness: 0.3 })));
+      // --- Cartea pop-up: legată în piele verde, deschisă pe soclu; peisajul etichetei se ridică din ea
+      const book = new THREE.Group(); book.name = 'CartePopUp';
+      book.position.set(0.048, P_H, 0.045);
+      book.rotation.y = -0.3;
+      book.scale.setScalar(1.3);
+      root.add(book);
+      const PW = 0.06, PD = 0.08, PT = 0.003, CT = 0.002;   // pagină: lățime, adâncime, grosime; copertă
+      const PAGE_TOP = CT + PT;
+      const leather = std('PielVerde', { color: 0x1f3326, roughness: 0.62, metalness: 0 });
+      const coverL = mesh('CopertaSt', new THREE.BoxGeometry(PW + 0.002, CT, PD + 0.004), leather);
+      coverL.position.set(-(PW + 0.002) / 2, CT / 2, 0); book.add(coverL);
+      const pageL = mesh('PaginaSt', new THREE.BoxGeometry(PW, PT, PD),
+        std('PaginaStanga', { map: tex.pageL, roughness: 0.9 }));
+      pageL.position.set(-PW / 2, CT + PT / 2, 0); book.add(pageL);
+      // pagina dreaptă se rotește pe cotor (axa z, la x = 0)
+      const hinge = new THREE.Group(); hinge.name = 'Pagina_Dreapta';
+      hinge.position.set(0, PAGE_TOP, 0); book.add(hinge);
+      const pageR = mesh('PaginaDr', new THREE.BoxGeometry(PW, PT, PD),
+        std('PaginaDreapta', { map: tex.pageR, roughness: 0.9 }));
+      pageR.position.set(PW / 2, -PT / 2, 0); hinge.add(pageR);
+      const coverR = mesh('CopertaDr', new THREE.BoxGeometry(PW + 0.002, CT, PD + 0.004), leather);
+      coverR.position.set((PW + 0.002) / 2, -PT - CT / 2, 0); hinge.add(coverR);
+      // straturile pop-up (balamale la baza fiecăruia)
+      const layerDefs = [
+        { name: 'Strat_Dealuri', tex: tex.popHills, w: 0.11, h: 0.043, z: -0.03 },
+        { name: 'Strat_Castel', tex: tex.popCastle, w: 0.07, h: 0.0547, z: -0.012 },
+        { name: 'Strat_Vie', tex: tex.popVines, w: 0.11, h: 0.0344, z: 0.008 },
+        { name: 'Strat_Titlu', tex: tex.popTitle, w: 0.095, h: 0.0204, z: 0.024 }
+      ];
+      layerDefs.forEach((d, i) => {
+        const pivot = new THREE.Group(); pivot.name = d.name;
+        pivot.position.set(0, PAGE_TOP + 0.0004 * (i + 1), d.z);
+        book.add(pivot);
+        const geo = new THREE.PlaneGeometry(d.w, d.h); geo.translate(0, d.h / 2, 0);
+        pivot.add(mesh(d.name + '_Hartie', geo, std('Hartie_' + d.name, {
+          map: d.tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.92, metalness: 0
+        })));
+      });
 
       // --- Cartea colecției, în ramă de nuc
       const FZ = -0.078, FW = 0.19, FH = 0.25, FD = 0.012;
@@ -1190,26 +1339,34 @@
     }
     const constScale = (name, s, dur) => new THREE.VectorKeyframeTrack(name + '.scale', [0, dur], [s, s, s, s, s, s]);
 
+    const qZ = (deg) => new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, THREE.MathUtils.degToRad(deg)));
+    const qX = (deg) => new THREE.Quaternion().setFromEuler(new THREE.Euler(THREE.MathUtils.degToRad(deg), 0, 0));
+    const POP_LAYERS = ['Strat_Dealuri', 'Strat_Castel', 'Strat_Vie', 'Strat_Titlu'];
+
     function buildClips() {
-      // „Atmosfera”: stare de repaus (liniște, nimic nu se mișcă fără motiv)
+      // „Atmosfera”: repaus, cartea deschisă (asta e și „fotografia” pentru iPhone)
       const D = 10;
       const atmo = new THREE.AnimationClip('Atmosfera', D, [
-        constScale('Lichid', 1, D),
-        constScale('Aroma', 0.001, D),
-        qTrack('Pahar_Grup', [0, D], [qY(0), qY(0)])
+        qTrack('Pagina_Dreapta', [0, D], [qZ(0), qZ(0)]),
+        ...POP_LAYERS.map((n) => qTrack(n, [0, D], [qX(0), qX(0)])),
+        ...POP_LAYERS.map((n) => constScale(n, 1, D))
       ]);
-      const T = 7;
-      const taste = new THREE.AnimationClip('Degustare', T, [
-        new THREE.VectorKeyframeTrack('Lichid.scale', [0, 0.5, 1.2, 1.9, 2.6, T],
-          [0.12, 0.12, 0.12, 0.35, 0.35, 0.35, 0.62, 0.62, 0.62, 0.86, 0.86, 0.86, 1, 1, 1, 1, 1, 1]),
-        qTrack('Pahar_Grup', [0, 2.9, 3.4, 3.9, 4.4, 4.9, 5.4, T],
-          [qXYZ(0, 0, 0), qXYZ(0, 0, 0), qXYZ(0, 0, 4), qXYZ(4, 0, 0), qXYZ(0, 0, -4), qXYZ(-3, 0, 0), qXYZ(0, 0, 0), qXYZ(0, 0, 0)]),
-        new THREE.VectorKeyframeTrack('Aroma.scale', [0, 2.8, 3.5, 6.1, T],
-          [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 1, 1, 1, 1, 1, 1, 0.001, 0.001, 0.001]),
-        new THREE.VectorKeyframeTrack('Aroma.position', [0, 2.8, T], [0, 0.17, 0, 0, 0.17, 0, 0, 0.225, 0]),
-        qTrack('Aroma', [0, 2.8, 3.85, 4.9, 5.95, T], [qY(0), qY(0), qY(90), qY(180), qY(270), qY(360)])
-      ]);
-      return [atmo, taste];
+      // „CarteaPopUp”: cartea închisă se deschide, apoi peisajul se ridică strat cu strat
+      const T = 5.2;
+      const tracks = [
+        qTrack('Pagina_Dreapta', [0, 0.5, 0.95, 1.4, 1.85, 2.2, T],
+          [qZ(180), qZ(180), qZ(140), qZ(95), qZ(40), qZ(0), qZ(0)])
+      ];
+      POP_LAYERS.forEach((n, i) => {
+        const t0 = 1.5 + i * 0.42;
+        tracks.push(qTrack(n, [0, t0, t0 + 0.45, t0 + 0.8, t0 + 1.0, T],
+          [qX(90), qX(90), qX(40), qX(-6), qX(0), qX(0)]));
+        // hârtia se „desface” din pliu: înălțimea crește odată cu ridicarea
+        tracks.push(new THREE.VectorKeyframeTrack(n + '.scale', [0, t0, t0 + 0.5, T],
+          [1, 0.001, 1, 1, 0.001, 1, 1, 1, 1, 1, 1, 1]));
+      });
+      const pop = new THREE.AnimationClip('CarteaPopUp', T, tracks);
+      return [atmo, pop];
     }
 
     /* =========================================================
@@ -1245,7 +1402,13 @@
         cardBack: texFromCanvas(drawBackLabel(448, 600), 'CarteVerso'),
         plinthTop: texFromCanvas(drawPlinthTop(), 'TravertinBlat'),
         plinthSide: texFromCanvas(drawPlinthSide(), 'TravertinLateral'),
-        walnut: texFromCanvas(drawWalnut(), 'NucLustruit')
+        walnut: texFromCanvas(drawWalnut(), 'NucLustruit'),
+        pageL: texFromCanvas(drawBookPage(0), 'PaginaStanga'),
+        pageR: texFromCanvas(drawBookPage(1), 'PaginaDreapta'),
+        popHills: pngTex(drawPopHills(), 'PopDealuri'),
+        popCastle: pngTex(drawPopCastle(), 'PopCastel'),
+        popVines: pngTex(drawPopVines(), 'PopVie'),
+        popTitle: pngTex(drawPopTitle(), 'PopTitlu')
       };
 
       try {
@@ -1325,9 +1488,9 @@
     }));
 
     /* =========================================================
-       7. Degustare: vinul se toarnă, paharul se rotește, aromele urcă
+       7. Cartea pop-up: se deschide, peisajul etichetei se ridică
        ========================================================= */
-    function playTasting() {
+    function playPopUp() {
       return new Promise((resolve) => {
         if (!state.ready || state.tasting) return resolve();
         state.tasting = true;
@@ -1343,20 +1506,20 @@
           resolve();
         };
         viewer.addEventListener('finished', finish);
-        viewer.animationName = 'Degustare';
+        viewer.animationName = 'CarteaPopUp';
         viewer.currentTime = 0;
         viewer.play({ repetitions: 1 });
-        setTimeout(finish, 7600);
+        setTimeout(finish, 5800);
       });
     }
 
     pourBtn.addEventListener('click', async () => {
       if (!cine.on) {
-        setChapter(2);
-        showSubtitle('Lasă-l să respire. Rotește paharul.');
+        setChapter(1);
+        showSubtitle('Dealurile Târnavelor, din gravura etichetei.');
       }
-      await playTasting();
-      if (!cine.on) hideSubtitle(1500);
+      await playPopUp();
+      if (!cine.on) hideSubtitle(1800);
     });
 
     /* =========================================================
@@ -1441,9 +1604,8 @@
         await sleep(900);
         for (const l of CHAPTERS[i].lines) { if (!(await line(l, token))) return; }
         chapterFlash.classList.remove('show');
-        if (i === 2) {
-          showSubtitle('Acum, toarnă.');
-          await playTasting();
+        if (i === 1) {
+          await playPopUp();
           if (token !== cine.token) return;
         }
       }
@@ -1489,6 +1651,7 @@
         viewer.interpolationDecay = 340;
         setTimeout(() => moveCamera(HOME_ORBIT, HOME_TARGET), 300);
         setTimeout(() => { if (!cine.on) viewer.interpolationDecay = 160; }, 3800);
+        setTimeout(() => { if (!cine.on) playPopUp(); }, 1600); // primul „wow”: cartea se deschide singură
       }
       setStatus(viewer.canActivateAR ? 'Gata pentru masă' : 'Scena 3D');
     });
