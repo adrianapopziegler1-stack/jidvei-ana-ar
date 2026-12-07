@@ -149,9 +149,9 @@
     .viewfinder {
       position: fixed;
       left: 50%;
-      top: 44%;
-      width: 46vw;
-      max-width: 220px;
+      top: 57%;
+      width: 34vw;
+      max-width: 170px;
       aspect-ratio: 329 / 571;
       transform: translate(-50%, -50%);
       z-index: 10;
@@ -321,6 +321,35 @@
     }
 
     .ctrl.on { background: var(--green); color: var(--paper); border-color: var(--green); }
+    /* ---------- Cititor: cartea pe tot ecranul ---------- */
+    .reader {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(241, 235, 223, 0.97);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: calc(24px + var(--safe-t)) 22px calc(24px + var(--safe-b));
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s;
+    }
+
+    .reader.open { opacity: 1; visibility: visible; }
+
+    .reader img {
+      width: min(86vw, 420px);
+      max-height: 72vh;
+      object-fit: contain;
+      box-shadow: 0 0 0 6px #3b2617, 0 20px 50px rgba(40, 30, 15, 0.3);
+      transform: scale(0.96);
+      transition: transform 0.5s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .reader.open img { transform: none; }
   </style>
 </head>
 <body>
@@ -331,7 +360,7 @@
     <h1>Ana</h1>
     <div class="rule"></div>
     <div class="label-sketch" aria-hidden="true"></div>
-    <p>Așază sticla în fața ta și îndreaptă camera spre etichetă. Povestea Anei apare pe sticla adevărată.</p>
+    <p>Așază sticla în fața ta și îndreaptă camera spre etichetă. Povestea Anei apare pe sticla adevărată, cu muzică.</p>
     <button type="button" class="btn-primary caps" id="startBtn">Pornește camera</button>
     <div class="err" id="errMsg"></div>
     <div class="alt">Nu ai sticla în față? <a href="index.html">Vezi scena 3D</a></div>
@@ -357,10 +386,15 @@
     </div>
     <div class="subtitle" id="subtitle">Îndreaptă camera spre etichetă.</div>
     <div class="controls">
-      <button type="button" class="ctrl caps on" id="soundBtn">Sunet pornit</button>
-      <button type="button" class="ctrl caps" id="replayBtn">Ascultă din nou</button>
-      <button type="button" class="ctrl caps" id="pourBtn">Toarnă</button>
+      <button type="button" class="ctrl caps on" id="musicBtn">Muzică</button>
+      <button type="button" class="ctrl caps" id="readBtn">Citește</button>
+      <button type="button" class="ctrl caps" id="nextBtn">Următorul</button>
     </div>
+  </section>
+
+  <section class="reader" id="reader" aria-hidden="true">
+    <img id="readerImg" alt="Cartea colecției Ana" />
+    <button type="button" class="btn-primary caps" id="readerClose">Înapoi la sticlă</button>
   </section>
 
   <script type="module">
@@ -369,16 +403,14 @@
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     /* =========================================================
-       0. Conținut + narațiune
-       Pentru voce înregistrată: pune fișierele în /audio cu numele de mai jos.
-       Dacă lipsesc, pagina folosește vocea telefonului (română, dacă există).
+       0. Conținut (fără voce: subtitrări + muzică de fundal)
        ========================================================= */
+    const MUSIC_SRC = 'fundal-ana.mp3';
     const CHAPTERS = [
       {
         eyebrow: 'Capitolul I', cardTitle: ['Ana', '& Maria'],
-        cardText: 'Două surori, o singură moștenire. Colecția Owner’s Choice poartă numele fiicelor proprietarului Jidvei.',
-        audio: 'audio/ana-capitolul-1.mp3',
-        narration: [
+        cardText: 'Două surori. O singură moștenire.',
+        lines: [
           'Aceasta este Ana.',
           'Colecția Owner’s Choice poartă numele celor două fiice ale proprietarului Jidvei, Ana și Maria.',
           'O moștenire de familie, transmisă din generație în generație.'
@@ -386,32 +418,27 @@
       },
       {
         eyebrow: 'Capitolul II', cardTitle: ['Dealurile', 'Târnavelor'],
-        cardText: 'Între Târnava Mare și Târnava Mică, nopțile reci păstrează aciditatea vie a Feteascăi Regale.',
-        audio: 'audio/ana-capitolul-2.mp3',
-        narration: [
+        cardText: 'Nopți reci, toamne lungi, un vin viu.',
+        lines: [
           'Strugurii cresc pe dealurile dintre Târnava Mare și Târnava Mică.',
-          'Nopțile reci și toamnele lungi păstrează aciditatea vie a Feteascăi Regale.',
-          'În pahar: flori albe, măr verde, citrice.'
+          'Nopțile reci și toamnele lungi păstrează aciditatea vie a Feteascăi Regale.'
         ]
       },
       {
         eyebrow: 'Capitolul III', cardTitle: ['Ritualul', 'de servire'],
-        cardText: 'Răcește la 8–10 °C. Lasă vinul un minut în pahar. Rotește-l ușor. Întâi florile, apoi fructul.',
-        audio: 'audio/ana-capitolul-3.mp3',
-        narration: [
+        cardText: '8–10 °C. Întâi florile, apoi fructul.',
+        lines: [
           'Servește-o la opt până la zece grade.',
-          'Lasă vinul un minut în pahar și rotește-l ușor.',
+          'Lasă vinul un minut în pahar, rotește-l ușor.',
           'Caută întâi florile, apoi fructul.'
         ]
       },
       {
         eyebrow: 'Capitolul IV', cardTitle: ['Spatele', 'sticlei'],
         cardText: '',
-        audio: 'audio/ana-capitolul-4.mp3',
-        narration: [
+        lines: [
           'Întoarce sticla.',
-          'Pe spate, Ana își spune povestea în cuvinte scrise.',
-          'Denumire de origine controlată Târnave. Podgoria Jidvei, din 1949.'
+          'Pe spate, Ana își spune povestea în cuvinte scrise.'
         ]
       }
     ];
@@ -426,7 +453,7 @@
     const body = document.body;
 
     /* =========================================================
-       1. Texturi Canvas (aceeași estetică ca scena 3D)
+       1. Texturi Canvas
        ========================================================= */
     function makeCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
     function mulberry32(a) {
@@ -447,7 +474,7 @@
       const bg = g.createRadialGradient(w / 2, h * 0.4, 10, w / 2, h / 2, Math.max(w, h) * 0.75);
       bg.addColorStop(0, C.paper); bg.addColorStop(1, C.paperEdge);
       g.fillStyle = bg; g.fillRect(0, 0, w, h);
-      grain(g, w, h, 0.025, seed);
+      grain(g, w, h, 0.02, seed);
     }
     function spaced(g, text, x, y, sp) {
       const chars = [...text]; const ws = chars.map((ch) => g.measureText(ch).width);
@@ -464,10 +491,10 @@
     }
     function drawCrest(g, x, y, r) {
       g.save();
-      g.strokeStyle = C.brass; g.lineWidth = 1.4;
+      g.strokeStyle = C.brass; g.lineWidth = Math.max(1.4, r / 28);
       g.beginPath(); g.ellipse(x, y, r * 0.82, r, 0, 0, Math.PI * 2); g.stroke();
-      g.lineWidth = 0.8;
-      g.beginPath(); g.ellipse(x, y, r * 0.82 - 6, r - 6, 0, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = Math.max(0.8, r / 50);
+      g.beginPath(); g.ellipse(x, y, r * 0.82 - r * 0.13, r * 0.87, 0, 0, Math.PI * 2); g.stroke();
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.font = `italic 500 ${r * 0.95}px ${SERIF}`;
       g.fillStyle = C.green; g.fillText('A', x - r * 0.2, y - r * 0.08);
@@ -475,62 +502,59 @@
       g.restore();
     }
     function frameLines(g, W, H) {
-      g.strokeStyle = C.brass; g.lineWidth = 1.4; g.strokeRect(20, 20, W - 40, H - 40);
-      g.lineWidth = 0.6; g.strokeRect(27, 27, W - 54, H - 54);
+      g.strokeStyle = C.brass; g.lineWidth = 3; g.strokeRect(22, 22, W - 44, H - 44);
+      g.lineWidth = 1.2; g.strokeRect(34, 34, W - 68, H - 68);
     }
 
+    // Cartea: tipografie mare, puține cuvinte (lizibilă pe telefon, de la distanță)
     function drawCard(idx) {
-      const W = 600, H = 804, ch = CHAPTERS[idx];
+      const W = 600, H = 800, ch = CHAPTERS[idx];
       const c = makeCanvas(W, H), g = c.getContext('2d');
       paper(g, W, H, 31 + idx); frameLines(g, W, H);
       const CX = W / 2;
-      drawCrest(g, CX, 118, 46);
+      drawCrest(g, CX, 130, 62);
       g.textAlign = 'center';
-      g.fillStyle = C.brass; g.font = `600 15px ${SANS}`;
-      spaced(g, ch.eyebrow.toUpperCase(), CX, 220, 5);
+      g.fillStyle = C.brass; g.font = `600 22px ${SANS}`;
+      spaced(g, ch.eyebrow.toUpperCase(), CX, 262, 6);
       g.fillStyle = C.ink;
-      g.font = `italic 500 ${ch.cardTitle[0].length > 7 ? 66 : 76}px ${SERIF}`;
-      g.fillText(ch.cardTitle[0], CX, 300);
-      g.font = `italic 500 ${ch.cardTitle[1].length > 9 ? 58 : 68}px ${SERIF}`;
-      g.fillText(ch.cardTitle[1], CX, 368);
-      g.strokeStyle = C.brass; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(CX - 34, 404); g.lineTo(CX + 34, 404); g.stroke();
-      g.fillStyle = C.ink; g.font = `400 31px ${TEXT}`;
-      let y = 460;
-      for (const l of wrapLines(g, ch.cardText, 440)) { g.fillText(l, CX, y); y += 42; }
-      g.fillStyle = C.muted; g.font = `600 13px ${SANS}`;
-      spaced(g, 'PODGORIA JIDVEI · MCMXLIX', CX, H - 58, 4);
+      g.font = `italic 500 ${ch.cardTitle[0].length > 7 ? 88 : 104}px ${SERIF}`;
+      g.fillText(ch.cardTitle[0], CX, 366);
+      g.font = `italic 500 ${ch.cardTitle[1].length > 9 ? 78 : 92}px ${SERIF}`;
+      g.fillText(ch.cardTitle[1], CX, 456);
+      g.strokeStyle = C.brass; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(CX - 46, 500); g.lineTo(CX + 46, 500); g.stroke();
+      g.fillStyle = C.ink; g.font = `400 44px ${TEXT}`;
+      let y = 572;
+      for (const l of wrapLines(g, ch.cardText, 460)) { g.fillText(l, CX, y); y += 56; }
+      g.fillStyle = C.muted; g.font = `600 17px ${SANS}`;
+      spaced(g, 'JIDVEI · MCMXLIX', CX, H - 64, 6);
       return c;
     }
 
     function drawVerso() {
-      const W = 600, H = 804;
+      const W = 600, H = 800;
       const c = makeCanvas(W, H), g = c.getContext('2d');
       paper(g, W, H, 77); frameLines(g, W, H);
       g.textAlign = 'center';
-      g.fillStyle = C.brass; g.font = `600 15px ${SANS}`;
-      spaced(g, 'CAPITOLUL IV · CONTRA-ETICHETA', W / 2, 92, 4);
-      g.fillStyle = C.ink; g.font = `italic 500 86px ${SERIF}`;
-      g.fillText('Ana', W / 2, 186);
-      g.fillStyle = C.brass; g.font = `600 13px ${SANS}`;
-      spaced(g, 'FETEASCĂ REGALĂ · OWNER’S CHOICE', W / 2, 224, 3.5);
-      g.fillStyle = C.ink; g.font = `italic 400 27px ${TEXT}`;
-      const txt = 'Colecția Owner’s Choice este expresia excelenței și a respectului față de tradiția viticolă de secole a Transilvaniei. Vinurile poartă numele celor două fiice ale proprietarului Jidvei, Ana și Maria, o moștenire de familie transmisă din generație în generație.';
-      let y = 286;
-      for (const l of wrapLines(g, txt, 470)) { g.fillText(l, W / 2, y); y += 38; }
-      y += 20;
-      g.fillStyle = C.brass; g.font = `600 13px ${SANS}`;
-      spaced(g, 'DENUMIRE DE ORIGINE CONTROLATĂ', W / 2, y, 3);
-      spaced(g, 'DOC-CMD TÂRNAVE', W / 2, y + 24, 3);
-      drawCrest(g, W / 2, H - 132, 34);
-      g.fillStyle = C.ink; g.font = `600 13px ${SANS}`;
-      spaced(g, '750 ML · ALC. 12,5% VOL. · EST. 1949', W / 2, H - 58, 2.5);
+      g.fillStyle = C.brass; g.font = `600 20px ${SANS}`;
+      spaced(g, 'CAPITOLUL IV', W / 2, 106, 6);
+      g.fillStyle = C.ink; g.font = `italic 500 128px ${SERIF}`;
+      g.fillText('Ana', W / 2, 238);
+      g.fillStyle = C.brass; g.font = `600 18px ${SANS}`;
+      spaced(g, 'FETEASCĂ REGALĂ', W / 2, 290, 5);
+      g.fillStyle = C.ink; g.font = `italic 400 38px ${TEXT}`;
+      let y = 370;
+      for (const l of wrapLines(g, 'Numită după fiica proprietarului Jidvei. O moștenire de familie.', 470)) { g.fillText(l, W / 2, y); y += 50; }
+      g.fillStyle = C.brass; g.font = `600 18px ${SANS}`;
+      spaced(g, 'DOC-CMD TÂRNAVE', W / 2, y + 40, 5);
+      drawCrest(g, W / 2, H - 170, 46);
+      g.fillStyle = C.ink; g.font = `600 17px ${SANS}`;
+      spaced(g, '750 ML · EST. 1949', W / 2, H - 64, 5);
       return c;
     }
 
     function drawMedallion() {
       const S = 256, c = makeCanvas(S, S), g = c.getContext('2d');
-      g.clearRect(0, 0, S, S);
       g.fillStyle = C.paper;
       g.beginPath(); g.ellipse(S / 2, S / 2, S * 0.4, S * 0.48, 0, 0, Math.PI * 2); g.fill();
       drawCrest(g, S / 2, S / 2, S * 0.44);
@@ -540,7 +564,7 @@
     function tex(canvas) {
       const t = new THREE.CanvasTexture(canvas);
       t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = 4;
+      t.anisotropy = 8;
       return t;
     }
 
@@ -549,7 +573,6 @@
        Unitatea = lățimea etichetei (~7,3 cm). Eticheta: 1 x 1,736.
        ========================================================= */
     const LABEL_H = 571 / 329;
-    const M = 1 / 0.073; // metri -> unități de etichetă
     const content = new THREE.Group();
     content.visible = false;
 
@@ -558,7 +581,7 @@
 
     // 2a. Rama de alamă care „desenează” conturul etichetei
     const frame = new THREE.Group(); content.add(frame);
-    const FW = 1.1, FH = LABEL_H + 0.1, T = 0.012;
+    const FW = 1.1, FH = LABEL_H + 0.1, T = 0.014;
     const edges = [
       { geo: new THREE.BoxGeometry(FW, T, T), pos: [0, FH / 2, 0], axis: 'x' },
       { geo: new THREE.BoxGeometry(T, FH, T), pos: [FW / 2, 0, 0], axis: 'y' },
@@ -572,57 +595,50 @@
     medallion.position.set(0, FH / 2 + 0.5, 0.05);
     content.add(medallion);
 
-    // 2c. Cartea colecției (față = capitol, verso = contra-eticheta), în dreapta sticlei
+    // 2c. Cartea colecției — mare, aproape frontală, ușor în fața sticlei
     const cardCanvases = CHAPTERS.map((_, i) => drawCard(i));
     const cardTextures = cardCanvases.map(tex);
-    const CARD_W = 1.15, CARD_H = CARD_W * 804 / 600;
+    let versoCanvas = drawVerso();
+    const versoTexture = tex(versoCanvas);
+    const CARD_W = 1.55, CARD_H = CARD_W * 800 / 600;
     const cardPivot = new THREE.Group();
-    cardPivot.position.set(1.12, 0.05, -0.3);
-    cardPivot.rotation.y = -0.26;
     content.add(cardPivot);
+    // Telefon ținut vertical: cartea plutește deasupra etichetei (spațiul liber e pe verticală).
+    // Ecran orizontal: cartea stă în dreapta sticlei.
+    let portrait = true;
+    let BASE_RY = 0;
+    function layout() {
+      portrait = window.innerHeight >= window.innerWidth;
+      if (portrait) {
+        cardPivot.position.set(0, FH / 2 + 0.16 + CARD_H / 2, 0.18);
+        cardPivot.rotation.x = -0.06;
+        BASE_RY = 0;
+        medallion.visible = false;
+      } else {
+        cardPivot.position.set(1.32, 0, 0.12);
+        cardPivot.rotation.x = 0;
+        BASE_RY = -0.12;
+        medallion.visible = true;
+      }
+      cardPivot.rotation.y = BASE_RY + (chapterIsBack ? Math.PI : 0);
+    }
+    let chapterIsBack = false;
+    layout();
+    window.addEventListener('resize', layout);
     const cardSlide = new THREE.Group(); cardPivot.add(cardSlide);
     const frontMat = fade(new THREE.MeshBasicMaterial({ map: cardTextures[0] }));
     const cardFront = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), frontMat);
-    cardFront.name = 'carte';
     cardSlide.add(cardFront);
-    const backMat = fade(new THREE.MeshBasicMaterial({ map: tex(drawVerso()) }));
+    const backMat = fade(new THREE.MeshBasicMaterial({ map: versoTexture }));
     const cardBack = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), backMat);
-    cardBack.rotation.y = Math.PI; cardBack.position.z = -0.0245; cardBack.name = 'carte';
+    cardBack.rotation.y = Math.PI; cardBack.position.z = -0.0245;
     cardSlide.add(cardBack);
-    // ramă subțire de nuc
     const walnut = fade(new THREE.MeshStandardMaterial({ color: 0x3b2617, roughness: 0.45 }));
-    const rim = new THREE.Mesh(new THREE.BoxGeometry(CARD_W + 0.06, CARD_H + 0.06, 0.02), walnut);
+    const rim = new THREE.Mesh(new THREE.BoxGeometry(CARD_W + 0.07, CARD_H + 0.07, 0.02), walnut);
     rim.position.z = -0.013; cardSlide.add(rim);
 
-    // 2d. Paharul de cristal (apare la capitolul III), în stânga sticlei, la nivelul mesei
-    const glass = new THREE.Group();
-    glass.scale.setScalar(M);
-    // baza sticlei e la ~2,3 cm sub marginea de jos a etichetei
-    glass.position.set(-1.12, -LABEL_H / 2 - 0.023 * M, -0.5);
-    glass.visible = false;
-    content.add(glass);
-    const gProf = [[0, 0], [0.032, 0], [0.033, 0.002], [0.006, 0.006], [0.0035, 0.012], [0.0035, 0.075],
-      [0.012, 0.08], [0.026, 0.092], [0.034, 0.11], [0.036, 0.13], [0.034, 0.155], [0.0302, 0.175]]
-      .map(([r, y]) => new THREE.Vector2(r, y));
-    const crystalMat = fade(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.02, metalness: 0, envMapIntensity: 1.4, side: THREE.DoubleSide, depthWrite: false }));
-    glass.add(new THREE.Mesh(new THREE.LatheGeometry(gProf, 48), crystalMat));
-    const liquid = new THREE.Group(); liquid.position.y = 0.0768; glass.add(liquid);
-    const lProf = [[0, 0.0768], [0.011, 0.0806], [0.0248, 0.0925], [0.0322, 0.11], [0.0336, 0.118], [0, 0.118]]
-      .map(([r, y]) => new THREE.Vector2(r, y - 0.0768));
-    const wineMat = fade(new THREE.MeshStandardMaterial({ color: 0xe4cf6c, emissive: 0x3a2d08, roughness: 0.05 }));
-    liquid.add(new THREE.Mesh(new THREE.LatheGeometry(lProf, 40), wineMat));
-    liquid.scale.setScalar(0.001);
-    const aroma = new THREE.Group(); aroma.position.y = 0.17; aroma.scale.setScalar(0.001); glass.add(aroma);
-    const aromaMat = new THREE.MeshStandardMaterial({ color: 0xe8d5a0, emissive: 0x6b5525, metalness: 0.4, roughness: 0.3, transparent: true, opacity: 0.75 });
-    for (let i = 0; i < 22; i++) {
-      const t = i / 21, a = t * Math.PI * 3.6, r = 0.007 + t * 0.014;
-      const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.0013 * (1 - t * 0.5), 1), aromaMat);
-      s.position.set(Math.cos(a) * r, t * 0.065, Math.sin(a) * r);
-      aroma.add(s);
-    }
-
     /* =========================================================
-       3. Mini-motor de animație (tween-uri)
+       3. Mini-motor de animație
        ========================================================= */
     const tweens = [];
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -645,192 +661,81 @@
       revealed = true;
       content.visible = true;
       edges.forEach((e) => e.scale.set(e.userData.axis === 'x' ? 0.001 : 1, e.userData.axis === 'y' ? 0.001 : 1, 1));
-      cardSlide.position.x = -0.6;
-      // 1. rama se desenează pe contur
+      const slideAxis = portrait ? 'y' : 'x';
+      cardSlide.position[slideAxis] = -0.7;
       edges.forEach((e, i) => tween(420, (k) => {
         if (e.userData.axis === 'x') e.scale.x = Math.max(0.001, k); else e.scale.y = Math.max(0.001, k);
       }, i * 160));
-      // 2. medalionul și cartea apar
       tween(700, (k) => { medMat.opacity = k; medallion.position.y = FH / 2 + 0.38 + 0.12 * k; }, 600);
       tween(900, (k) => {
         frontMat.opacity = k; backMat.opacity = k; walnut.opacity = k;
-        cardSlide.position.x = -0.6 + 0.6 * k;
+        cardSlide.position[slideAxis] = -0.7 + 0.7 * k;
       }, 750);
       await sleep(1500);
     }
 
-    function setGlassVisible(v) {
-      if (v && !glass.visible) {
-        glass.visible = true;
-        tween(600, (k) => { crystalMat.opacity = 0.13 * k; wineMat.opacity = 0.78 * k; });
-      }
-    }
-
-    let pouring = false;
-    async function pour() {
-      if (pouring) return;
-      pouring = true;
-      $('pourBtn').classList.add('on');
-      setGlassVisible(true);
-      liquid.scale.setScalar(0.12);
-      await tween(2600, (k) => liquid.scale.setScalar(0.12 + 0.88 * k), 300);
-      // rotire ușoară a paharului
-      await tween(1600, (k, raw) => {
-        const a = raw * Math.PI * 2;
-        glass.rotation.z = Math.sin(a) * 0.07 * (1 - raw);
-        glass.rotation.x = Math.cos(a) * 0.07 * (1 - raw) - 0.07 * (1 - raw);
-      });
-      glass.rotation.set(0, 0, 0);
-      // aromele urcă
-      aroma.position.y = 0.17;
-      tween(600, (k) => aroma.scale.setScalar(Math.max(0.001, k)));
-      await tween(3200, (k) => { aroma.position.y = 0.17 + 0.05 * k; aroma.rotation.y = k * Math.PI * 2; });
-      await tween(500, (k) => aroma.scale.setScalar(Math.max(0.001, 1 - k)));
-      $('pourBtn').classList.remove('on');
-      pouring = false;
-    }
-
     /* =========================================================
-       Muzică de fundal (compoziție originală, buclă de 64 s)
-       Web Audio: pornește doar după o atingere, scade sub voce.
+       4. Muzică de fundal (element audio: cel mai sigur pe iPhone)
        ========================================================= */
     const music = {
-      src: 'audio/fundal-ana.mp3', BASE: 0.75, DUCK: 0.22,
-      ctx: null, gain: null, node: null, on: true, started: false,
+      el: null, on: true, started: false,
       start() {
-        if (this.started) { this.ctx?.resume?.(); return; }
+        if (!this.on) return;
+        if (!this.el) {
+          this.el = new Audio(MUSIC_SRC);
+          this.el.loop = true;
+          this.el.preload = 'auto';
+          this.el.setAttribute('playsinline', '');
+          this.el.volume = 0;
+        }
+        const p = this.el.play();
+        if (p && p.catch) p.catch((e) => console.warn('[Ana] Muzica nu a pornit', e));
         this.started = true;
-        try {
-          // iOS 17+: redă și cu butonul de silențios activ, ca un player media
-          if (navigator.audioSession) navigator.audioSession.type = 'playback';
-          const AC = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AC();          // creat sincron, în gestul utilizatorului
-          this.ctx.resume?.();
-          this.gain = this.ctx.createGain();
-          this.gain.gain.value = 0;
-          this.gain.connect(this.ctx.destination);
-        } catch (e) { console.warn('[Ana] Web Audio indisponibil', e); return; }
-        fetch(this.src)
-          .then((r) => { if (!r.ok) throw new Error('fără fișier'); return r.arrayBuffer(); })
-          .then((a) => new Promise((ok, err) => this.ctx.decodeAudioData(a, ok, err)))
-          .then((buf) => {
-            const s = this.ctx.createBufferSource();
-            s.buffer = buf; s.loop = true;
-            s.loopStart = 0.03; s.loopEnd = Math.min(buf.duration, 64.03);
-            s.connect(this.gain); s.start(0, 0.03);
-            this.node = s;
-            this.level(this.on ? this.BASE : 0, 3);
-          })
-          .catch((e) => console.warn('[Ana] Muzica nu s-a încărcat', e));
+        this.fadeTo(1, 2500); // pe iPhone volumul e fix; pe Android/desktop intră lin
       },
-      level(v, t = 0.8) {
-        if (!this.gain) return;
-        const now = this.ctx.currentTime, g = this.gain.gain;
-        g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(v, now + t);
+      fadeTo(v, ms) {
+        if (!this.el) return;
+        const from = this.el.volume, t0 = performance.now();
+        const step = () => {
+          const k = Math.min(1, (performance.now() - t0) / ms);
+          try { this.el.volume = from + (v - from) * k; } catch (e) { /* iOS: volum read-only */ }
+          if (k < 1) requestAnimationFrame(step);
+        };
+        step();
       },
-      duck(d) { if (this.on) this.level(d ? this.DUCK : this.BASE, d ? 0.5 : 1.4); },
-      setOn(on) { this.on = on; if (on) this.start(); this.level(on ? this.BASE : 0, 0.7); },
-      suspend() { this.ctx?.suspend?.(); },
-      resume() { if (this.on) this.ctx?.resume?.(); }
+      toggle() {
+        this.on = !this.on;
+        if (this.on) this.start();
+        else if (this.el) this.el.pause();
+        return this.on;
+      }
     };
-    document.addEventListener('visibilitychange', () => (document.hidden ? music.suspend() : music.resume()));
+    document.addEventListener('visibilitychange', () => {
+      if (!music.el) return;
+      if (document.hidden) music.el.pause(); else if (music.on) music.el.play().catch(() => {});
+    });
 
     /* =========================================================
-       4. Narațiune: MP3 dacă există, altfel vocea telefonului
+       5. Subtitrări + capitole
        ========================================================= */
-    const audioAvailable = [];
-    async function probeAudio() {
-      await Promise.all(CHAPTERS.map(async (ch, i) => {
-        try {
-          const r = await fetch(ch.audio, { method: 'HEAD' });
-          audioAvailable[i] = r.ok;
-        } catch (e) { audioAvailable[i] = false; }
-      }));
-    }
-
-    let roVoice = null;
-    const hasTTS = 'speechSynthesis' in window;
-    function pickVoice() { if (hasTTS) roVoice = speechSynthesis.getVoices().find((v) => /^ro(-|_|$)/i.test(v.lang)) || null; }
-    if (hasTTS) { pickVoice(); speechSynthesis.addEventListener?.('voiceschanged', pickVoice); }
-
-    const player = new Audio();
-    player.preload = 'auto';
-    let soundOn = true;
-    let narrToken = 0;
+    let chapter = 0;
+    let autoplay = true;
+    let storyToken = 0;
+    let tracking = false;
+    const tabs = [...document.querySelectorAll('.tab')];
 
     function showSub(text) {
       const el = $('subtitle');
       el.classList.add('fade');
-      setTimeout(() => { el.textContent = text; el.classList.remove('fade'); }, 220);
+      setTimeout(() => { el.textContent = text; el.classList.remove('fade'); }, 260);
     }
-
-    function speakLine(text, token) {
-      return new Promise((resolve) => {
-        if (!soundOn || !hasTTS || token !== narrToken) return resolve();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'ro-RO'; if (roVoice) u.voice = roVoice;
-        u.rate = 0.9; u.pitch = 0.95;
-        const t = setTimeout(resolve, 10000);
-        u.onend = () => { clearTimeout(t); resolve(); };
-        u.onerror = () => { clearTimeout(t); resolve(); };
-        speechSynthesis.speak(u);
-      });
-    }
-
-    function stopNarration() {
-      narrToken++;
-      try { player.pause(); } catch (e) { /* */ }
-      if (hasTTS) speechSynthesis.cancel();
-    }
-
-    async function narrate(idx) {
-      stopNarration();
-      const token = narrToken;
-      music.duck(true);
-      try { return await narrateInner(idx, token); } finally { if (token === narrToken) music.duck(false); }
-    }
-
-    async function narrateInner(idx, token) {
-      const lines = CHAPTERS[idx].narration;
-      if (soundOn && audioAvailable[idx]) {
-        // MP3: subtitrările urmăresc proporțional durata fișierului
-        player.src = CHAPTERS[idx].audio;
-        const total = lines.reduce((a, l) => a + l.length, 0);
-        let shown = -1;
-        const onTime = () => {
-          if (token !== narrToken || !player.duration) return;
-          let acc = 0, cur = 0;
-          for (let i = 0; i < lines.length; i++) { acc += lines[i].length / total; if (player.currentTime / player.duration < acc) { cur = i; break; } cur = i; }
-          if (cur !== shown) { shown = cur; showSub(lines[cur]); }
-        };
-        player.ontimeupdate = onTime;
-        showSub(lines[0]); shown = 0;
-        try {
-          await player.play();
-          await new Promise((res) => { player.onended = res; player.onpause = res; });
-        } catch (e) { /* redare blocată: continuăm cu subtitrări */ }
-        return token === narrToken;
-      }
-      for (const l of lines) {
-        if (token !== narrToken) return false;
-        showSub(l);
-        await Promise.all([speakLine(l, token), sleep(Math.max(2600, l.length * 62))]);
-      }
-      return token === narrToken;
-    }
-
-    /* =========================================================
-       5. Capitole
-       ========================================================= */
-    let chapter = 0;
-    let autoplay = true;
-    const tabs = [...document.querySelectorAll('.tab')];
 
     function flipCard(toBack) {
       const from = cardPivot.rotation.y;
-      const to = toBack ? -0.26 + Math.PI : -0.26;
+      chapterIsBack = toBack;
+      const to = BASE_RY + (toBack ? Math.PI : 0);
       if (Math.abs(from - to) < 0.01) return;
-      tween(900, (k) => { cardPivot.rotation.y = from + (to - from) * k; });
+      tween(1000, (k) => { cardPivot.rotation.y = from + (to - from) * k; });
     }
 
     function swapCardTexture(idx) {
@@ -842,44 +747,50 @@
     }
 
     async function playChapter(idx) {
+      const token = ++storyToken;
       chapter = idx;
       tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
       if (idx < 3) swapCardTexture(idx);
       flipCard(idx === 3);
-      if (idx >= 2) setGlassVisible(true);
-      if (idx === 2) pour();
-      const finished = await narrate(idx);
-      if (finished && autoplay && tracking && idx < CHAPTERS.length - 1) {
-        await sleep(900);
-        if (tracking && chapter === idx) playChapter(idx + 1);
-      } else if (finished && idx === CHAPTERS.length - 1) {
+      for (const l of CHAPTERS[idx].lines) {
+        if (token !== storyToken) return;
+        showSub(l);
+        await sleep(Math.max(3200, l.length * 70));
+      }
+      if (token !== storyToken) return;
+      if (autoplay && tracking && idx < CHAPTERS.length - 1) {
+        await sleep(600);
+        if (token === storyToken && tracking) playChapter(idx + 1);
+      } else if (idx === CHAPTERS.length - 1) {
         showSub('Noroc. Cu Ana, din 1949.');
       }
     }
 
     tabs.forEach((t) => t.addEventListener('click', () => { autoplay = false; playChapter(+t.dataset.chapter); }));
-    $('replayBtn').addEventListener('click', () => playChapter(chapter));
-    $('pourBtn').addEventListener('click', () => { setGlassVisible(true); pour(); });
-    $('soundBtn').addEventListener('click', () => {
-      soundOn = !soundOn;
-      $('soundBtn').classList.toggle('on', soundOn);
-      $('soundBtn').textContent = soundOn ? 'Sunet pornit' : 'Sunet oprit';
-      music.setOn(soundOn);
-      if (!soundOn) { try { player.pause(); } catch (e) { /* */ } if (hasTTS) speechSynthesis.cancel(); }
+    $('nextBtn').addEventListener('click', () => { autoplay = false; playChapter((chapter + 1) % CHAPTERS.length); });
+    $('musicBtn').addEventListener('click', () => {
+      const on = music.toggle();
+      $('musicBtn').classList.toggle('on', on);
     });
+
+    // Cititorul: cartea pe tot ecranul, perfect lizibilă
+    function openReader() {
+      const src = chapter === 3 ? versoCanvas : cardCanvases[chapter];
+      $('readerImg').src = src.toDataURL('image/jpeg', 0.92);
+      $('reader').classList.add('open');
+      $('reader').setAttribute('aria-hidden', 'false');
+    }
+    function closeReader() {
+      $('reader').classList.remove('open');
+      $('reader').setAttribute('aria-hidden', 'true');
+    }
+    $('readBtn').addEventListener('click', openReader);
+    $('readerClose').addEventListener('click', closeReader);
 
     /* =========================================================
        6. MindAR: pornire, detecție, randare
        ========================================================= */
-    let tracking = false;
     let started = false;
-    let mindar = null;
-
-    function unlockAudio() {
-      // iOS: sunetul se deblochează doar în urma unei atingeri
-      try { if (hasTTS) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) { /* */ }
-      try { player.muted = true; player.play().catch(() => {}).finally(() => { player.pause(); player.muted = false; }); } catch (e) { /* */ }
-    }
 
     async function waitForFonts() {
       if (!document.fonts?.load) return;
@@ -896,17 +807,15 @@
     async function start() {
       if (started) return;
       started = true;
+      music.start(); // pornit sincron, în atingerea utilizatorului (cerință iOS)
       $('startBtn').disabled = true;
       $('startBtn').textContent = 'Se pornește…';
-      unlockAudio();
-      music.start();
       try {
         await waitForFonts();
-        // redesenăm texturile cu fonturile încărcate
-        CHAPTERS.forEach((_, i) => { cardTextures[i].image = drawCard(i); cardTextures[i].needsUpdate = true; });
-        backMat.map.image = drawVerso(); backMat.map.needsUpdate = true;
+        CHAPTERS.forEach((_, i) => { cardCanvases[i] = drawCard(i); cardTextures[i].image = cardCanvases[i]; cardTextures[i].needsUpdate = true; });
+        versoCanvas = drawVerso(); versoTexture.image = versoCanvas; versoTexture.needsUpdate = true;
 
-        mindar = new MindARThree({
+        const mindar = new MindARThree({
           container: $('ar'),
           imageTargetSrc: 'ana-eticheta.mind',
           uiLoading: 'no', uiScanning: 'no', uiError: 'no',
@@ -934,18 +843,17 @@
           $('trackLabel').textContent = 'Se caută eticheta';
         };
 
-        // atingere pe carte => capitolul următor
+        // atingere pe carte => o deschide pe tot ecranul
         const ray = new THREE.Raycaster();
         $('ar').addEventListener('pointerup', (e) => {
           if (!tracking) return;
           const r = renderer.domElement.getBoundingClientRect();
           const p = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
           ray.setFromCamera(p, camera);
-          const hit = ray.intersectObjects([cardFront, cardBack, medallion], false)[0];
-          if (hit) { autoplay = false; playChapter((chapter + 1) % CHAPTERS.length); }
+          if (ray.intersectObjects([cardFront, cardBack, rim], false)[0]) openReader();
         });
 
-        await Promise.all([mindar.start(), probeAudio()]);
+        await mindar.start();
         renderer.setAnimationLoop(() => {
           runTweens(performance.now());
           renderer.render(scene, camera);
@@ -966,8 +874,6 @@
     }
 
     $('startBtn').addEventListener('click', start);
-
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stopNarration(); });
   </script>
 </body>
 </html>

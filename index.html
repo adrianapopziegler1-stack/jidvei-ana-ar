@@ -601,7 +601,6 @@
     </a>
     <div class="toggles">
       <label class="voice-toggle"><input type="checkbox" id="musicToggle" checked /> Muzică de fundal</label>
-      <label class="voice-toggle" id="voiceWrap"><input type="checkbox" id="voiceToggle" /> Voce</label>
     </div>
     <p class="hint-line">Rotește scena cu degetul · Atinge cifrele romane · În AR, cartea arată capitolul ales</p>
 
@@ -694,7 +693,6 @@
     const cinemaBtn = document.getElementById('cinemaBtn');
     const cinemaLabel = document.getElementById('cinemaLabel');
     const pourBtn = document.getElementById('pourBtn');
-    const voiceToggle = document.getElementById('voiceToggle');
     const arBtn = document.getElementById('arBtn');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1363,48 +1361,39 @@
 
     /* =========================================================
        Muzică de fundal (compoziție originală, buclă de 64 s)
-       Web Audio: pornește doar după o atingere, scade sub voce.
+       Element audio: cel mai sigur pe iPhone; pornește doar după o atingere.
        ========================================================= */
     const music = {
-      src: 'audio/fundal-ana.mp3', BASE: 0.75, DUCK: 0.22,
-      ctx: null, gain: null, node: null, on: true, started: false,
+      src: 'fundal-ana.mp3', el: null, on: true,
       start() {
-        if (this.started) { this.ctx?.resume?.(); return; }
-        this.started = true;
-        try {
-          // iOS 17+: redă și cu butonul de silențios activ, ca un player media
-          if (navigator.audioSession) navigator.audioSession.type = 'playback';
-          const AC = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AC();          // creat sincron, în gestul utilizatorului
-          this.ctx.resume?.();
-          this.gain = this.ctx.createGain();
-          this.gain.gain.value = 0;
-          this.gain.connect(this.ctx.destination);
-        } catch (e) { console.warn('[Ana] Web Audio indisponibil', e); return; }
-        fetch(this.src)
-          .then((r) => { if (!r.ok) throw new Error('fără fișier'); return r.arrayBuffer(); })
-          .then((a) => new Promise((ok, err) => this.ctx.decodeAudioData(a, ok, err)))
-          .then((buf) => {
-            const s = this.ctx.createBufferSource();
-            s.buffer = buf; s.loop = true;
-            s.loopStart = 0.03; s.loopEnd = Math.min(buf.duration, 64.03);
-            s.connect(this.gain); s.start(0, 0.03);
-            this.node = s;
-            this.level(this.on ? this.BASE : 0, 3);
-          })
-          .catch((e) => console.warn('[Ana] Muzica nu s-a încărcat', e));
+        if (!this.on) return;
+        if (!this.el) {
+          this.el = new Audio(this.src);
+          this.el.loop = true; this.el.preload = 'auto';
+          this.el.setAttribute('playsinline', '');
+          this.el.volume = 0;
+        }
+        if (!this.el.paused) return;
+        const p = this.el.play();
+        if (p && p.catch) p.catch((e) => console.warn('[Ana] Muzica nu a pornit', e));
+        this.fadeTo(1, 2500);
       },
-      level(v, t = 0.8) {
-        if (!this.gain) return;
-        const now = this.ctx.currentTime, g = this.gain.gain;
-        g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(v, now + t);
+      fadeTo(v, ms) {
+        if (!this.el) return;
+        const from = this.el.volume, t0 = performance.now();
+        const step = () => {
+          const k = Math.min(1, (performance.now() - t0) / ms);
+          try { this.el.volume = from + (v - from) * k; } catch (e) { /* iOS: volum fix */ }
+          if (k < 1) requestAnimationFrame(step);
+        };
+        step();
       },
-      duck(d) { if (this.on) this.level(d ? this.DUCK : this.BASE, d ? 0.5 : 1.4); },
-      setOn(on) { this.on = on; if (on) this.start(); this.level(on ? this.BASE : 0, 0.7); },
-      suspend() { this.ctx?.suspend?.(); },
-      resume() { if (this.on) this.ctx?.resume?.(); }
+      setOn(on) { this.on = on; if (on) this.start(); else if (this.el) this.el.pause(); }
     };
-    document.addEventListener('visibilitychange', () => (document.hidden ? music.suspend() : music.resume()));
+    document.addEventListener('visibilitychange', () => {
+      if (!music.el) return;
+      if (document.hidden) music.el.pause(); else if (music.on) music.el.play().catch(() => {});
+    });
     const musicToggle = document.getElementById('musicToggle');
     musicToggle.addEventListener('change', () => music.setOn(musicToggle.checked));
     // muzica pornește la prima interacțiune cu experiența
@@ -1427,42 +1416,10 @@
       subTimer = setTimeout(() => subtitle.classList.remove('show'), delay);
     }
 
-    let roVoice = null;
-    function pickVoice() {
-      if (!('speechSynthesis' in window)) return;
-      const vs = speechSynthesis.getVoices();
-      roVoice = vs.find((v) => /^ro(-|_|$)/i.test(v.lang)) || null;
-    }
-    if ('speechSynthesis' in window) {
-      pickVoice();
-      speechSynthesis.addEventListener?.('voiceschanged', pickVoice);
-    } else {
-      document.getElementById('voiceWrap').style.display = 'none';
-    }
-
-    function speak(text) {
-      return new Promise((resolve) => {
-        if (!voiceToggle.checked || !('speechSynthesis' in window)) return resolve(false);
-        try {
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'ro-RO';
-          if (roVoice) u.voice = roVoice;
-          u.rate = 0.9; u.pitch = 0.95;
-          const t = setTimeout(() => resolve(true), 9000);
-          u.onend = () => { clearTimeout(t); resolve(true); };
-          u.onerror = () => { clearTimeout(t); resolve(false); };
-          speechSynthesis.speak(u);
-        } catch (e) { resolve(false); }
-      });
-    }
-
     async function line(text, token) {
       if (token !== cine.token) return false;
       showSubtitle(text);
-      const voiced = voiceToggle.checked;
-      if (voiced) music.duck(true);
-      await Promise.all([speak(text), sleep(Math.max(3400, text.length * 72))]);
-      if (voiced) music.duck(false);
+      await sleep(Math.max(3400, text.length * 72));
       return token === cine.token;
     }
 
@@ -1509,7 +1466,6 @@
       chapterFlash.classList.remove('show');
       hideSubtitle(400);
       viewer.interpolationDecay = 160;
-      if ('speechSynthesis' in window) speechSynthesis.cancel();
     }
 
     cinemaBtn.addEventListener('click', () => (cine.on ? stopCinema() : startCinema()));
