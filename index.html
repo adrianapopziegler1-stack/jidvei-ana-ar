@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Jidvei Owner's Choice — ANA Fetească Regală | Experiență AR Vie</title>
+  <title>Jidvei Owner's Choice — ANA Fetească Regală | Povestea în AR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@
 
     .stage-card {
       position: relative;
-      height: 450px;
+      height: 470px;
       border-radius: 24px;
       border: 1px solid var(--border);
       background: radial-gradient(circle at 50% 44%, #27322b 0%, #0d110f 86%);
@@ -230,4 +230,135 @@
       padding: 8px 6px;
       border-radius: 10px;
       font-size: 11px;
-      font-weight: 60
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-tab.active {
+      background: var(--gold-soft);
+      border-color: rgba(212, 184, 114, 0.5);
+      color: var(--gold-bright);
+    }
+
+    .chapter-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .chapter-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .notes-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .note-pill strong {
+      color: var(--text);
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .video-header h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .video-badge {
+      font-size: 11px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .vimeo-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+
+    .vimeo-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand-eyebrow">Jidvei • Owner's Choice</div>
+        <div class="brand-title">ANA — Fetească Regală</div>
+      </div>
+      <button type="button" class="story-btn-header" id="scrollVideoBtn">
+        <span>▶</span> Filmul Colecției
+      </button>
+    </header>
+
+    <div class="stage-card">
+      <div class="stage-top-bar">
+        <div class="pill-glass">
+          <span class="dot-gold"></span>
+          <span>Scenă AR + Panou Poveste</span>
+        </div>
+        <div class="pill-glass">8–10°C</div>
+      </div>
+
+      <model-viewer
+        id="wineViewer"
+        poster="jidvei-owners-choice-ana-feteasca-regala.webp"
+        alt="Jidvei Owner's Choice Ana Fetească Regală cu Poveste în Spate"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        ar-scale="fixed"
+        autoplay
+        camera-controls
+        shadow-intensity="1.35"
+        shadow-softness="0.85"
+        exposure="1.15"
+        environment-image="neutral"
+        camera-orbit="8deg 78deg 0.64m"
+      >
+        <button slot="hotspot-0" class="hotspot active" data-position="-0.035 0.125 0.042" data-normal
