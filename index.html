@@ -376,6 +376,9 @@
 
     .voice-toggle input { accent-color: var(--green); }
 
+    .toggles { display: flex; justify-content: center; gap: 22px; margin-bottom: 6px; }
+    .toggles .voice-toggle { margin-bottom: 0; }
+
     .hint-line {
       text-align: center;
       font-size: 14px;
@@ -596,9 +599,10 @@
       <span class="caps">Ai sticla în față?</span>
       <span class="scan-cta">Scanează eticheta și ascultă povestea →</span>
     </a>
-    <label class="voice-toggle" id="voiceWrap">
-      <input type="checkbox" id="voiceToggle" /> Narațiune cu voce, dacă telefonul are voce în română
-    </label>
+    <div class="toggles">
+      <label class="voice-toggle"><input type="checkbox" id="musicToggle" checked /> Muzică de fundal</label>
+      <label class="voice-toggle" id="voiceWrap"><input type="checkbox" id="voiceToggle" /> Voce</label>
+    </div>
     <p class="hint-line">Rotește scena cu degetul · Atinge cifrele romane · În AR, cartea arată capitolul ales</p>
 
     <section class="story-card" id="storyCard">
@@ -1358,6 +1362,57 @@
     });
 
     /* =========================================================
+       Muzică de fundal (compoziție originală, buclă de 64 s)
+       Web Audio: pornește doar după o atingere, scade sub voce.
+       ========================================================= */
+    const music = {
+      src: 'audio/fundal-ana.mp3', BASE: 0.75, DUCK: 0.22,
+      ctx: null, gain: null, node: null, on: true, started: false,
+      start() {
+        if (this.started) { this.ctx?.resume?.(); return; }
+        this.started = true;
+        try {
+          // iOS 17+: redă și cu butonul de silențios activ, ca un player media
+          if (navigator.audioSession) navigator.audioSession.type = 'playback';
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();          // creat sincron, în gestul utilizatorului
+          this.ctx.resume?.();
+          this.gain = this.ctx.createGain();
+          this.gain.gain.value = 0;
+          this.gain.connect(this.ctx.destination);
+        } catch (e) { console.warn('[Ana] Web Audio indisponibil', e); return; }
+        fetch(this.src)
+          .then((r) => { if (!r.ok) throw new Error('fără fișier'); return r.arrayBuffer(); })
+          .then((a) => new Promise((ok, err) => this.ctx.decodeAudioData(a, ok, err)))
+          .then((buf) => {
+            const s = this.ctx.createBufferSource();
+            s.buffer = buf; s.loop = true;
+            s.loopStart = 0.03; s.loopEnd = Math.min(buf.duration, 64.03);
+            s.connect(this.gain); s.start(0, 0.03);
+            this.node = s;
+            this.level(this.on ? this.BASE : 0, 3);
+          })
+          .catch((e) => console.warn('[Ana] Muzica nu s-a încărcat', e));
+      },
+      level(v, t = 0.8) {
+        if (!this.gain) return;
+        const now = this.ctx.currentTime, g = this.gain.gain;
+        g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(v, now + t);
+      },
+      duck(d) { if (this.on) this.level(d ? this.DUCK : this.BASE, d ? 0.5 : 1.4); },
+      setOn(on) { this.on = on; if (on) this.start(); this.level(on ? this.BASE : 0, 0.7); },
+      suspend() { this.ctx?.suspend?.(); },
+      resume() { if (this.on) this.ctx?.resume?.(); }
+    };
+    document.addEventListener('visibilitychange', () => (document.hidden ? music.suspend() : music.resume()));
+    const musicToggle = document.getElementById('musicToggle');
+    musicToggle.addEventListener('change', () => music.setOn(musicToggle.checked));
+    // muzica pornește la prima interacțiune cu experiența
+    ['cinemaBtn', 'pourBtn'].forEach((id) => document.getElementById(id)
+      .addEventListener('click', () => { if (musicToggle.checked) music.start(); }));
+    tabs.forEach((t) => t.addEventListener('click', () => { if (musicToggle.checked) music.start(); }));
+
+    /* =========================================================
        8. Povestea ghidată (cinematic + narațiune opțională)
        ========================================================= */
     const cine = { on: false, token: 0 };
@@ -1404,7 +1459,10 @@
     async function line(text, token) {
       if (token !== cine.token) return false;
       showSubtitle(text);
+      const voiced = voiceToggle.checked;
+      if (voiced) music.duck(true);
       await Promise.all([speak(text), sleep(Math.max(3400, text.length * 72))]);
+      if (voiced) music.duck(false);
       return token === cine.token;
     }
 
