@@ -339,6 +339,28 @@
     .action-btn.on { background: var(--green); color: var(--paper); border-color: var(--green); }
     .action-btn:disabled { opacity: 0.4; cursor: default; }
 
+.scan-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--green);
+      background: var(--paper);
+      border-radius: 2px;
+      padding: 12px 10px 13px;
+      margin-bottom: 12px;
+    }
+
+    .scan-link .caps { color: var(--brass); display: block; margin-bottom: 3px; }
+
+    .scan-link .scan-cta {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 19px;
+      color: var(--green);
+    }
+
     .voice-toggle {
       display: flex;
       align-items: center;
@@ -570,6 +592,10 @@
       </button>
       <button type="button" class="action-btn caps" id="pourBtn" disabled>Toarnă un pahar</button>
     </div>
+    <a class="scan-link" href="scanare.html">
+      <span class="caps">Ai sticla în față?</span>
+      <span class="scan-cta">Scanează eticheta și ascultă povestea →</span>
+    </a>
     <label class="voice-toggle" id="voiceWrap">
       <input type="checkbox" id="voiceToggle" /> Narațiune cu voce, dacă telefonul are voce în română
     </label>
